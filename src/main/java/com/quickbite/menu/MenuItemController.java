@@ -1,8 +1,12 @@
+
 package com.quickbite.menu;
+
 import java.util.List;
 
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/menu-items")
@@ -24,13 +28,11 @@ public class MenuItemController {
         return menuItemService.getAllMenuItems();
     }
 
-    // READ - Get menu item by ID
     @GetMapping("/{id}")
     public MenuItem getMenuItemById(@PathVariable Long id) {
         return menuItemService.getMenuItemById(id);
     }
 
-    // UPDATE - Update an existing menu item
     @PutMapping("/{id}")
     public MenuItem updateMenuItem(
             @PathVariable Long id,
@@ -39,7 +41,18 @@ public class MenuItemController {
         return menuItemService.updateMenuItem(id, menuItem);
     }
 
-    // DELETE - Delete a menu item
+    // Upload or replace menu item image
+    @PostMapping(
+            value = "/{id}/image",
+            consumes = MediaType.MULTIPART_FORM_DATA_VALUE
+    )
+    public MenuItem uploadMenuItemImage(
+            @PathVariable Long id,
+            @RequestParam("image") MultipartFile image) {
+
+        return menuItemService.uploadMenuItemImage(id, image);
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteMenuItem(@PathVariable Long id) {
 

@@ -23,6 +23,9 @@ public class MenuItem {
     @Column(nullable=false)
     private boolean available= true;
 
+    @Column(name="image_url", length=500)
+    private String imageUrl;
+
     // Required by JPA: allows Hibernate to instantiate
     // MenuItem entities when loading records from the database.
     protected MenuItem() {
@@ -79,6 +82,14 @@ public class MenuItem {
 
     public void setAvailable(boolean available){
         this.available= available;
+    }
+
+    public String getImageUrl() {
+        return imageUrl;
+    }
+
+    public void setImageUrl(String imageUrl){
+        this.imageUrl = imageUrl;
     }
 }
 
