@@ -2,6 +2,7 @@
 package com.quickbite.storage;
 
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -14,6 +15,7 @@ import java.util.Set;
 import java.util.UUID;
 
 @Service
+@Profile("!prod")
 public class LocalImageStorageService implements ImageStorageService {
 
     private static final long MAX_FILE_SIZE = 5 * 1024 * 1024;
